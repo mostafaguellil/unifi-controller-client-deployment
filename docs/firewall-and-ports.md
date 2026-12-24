@@ -6,12 +6,12 @@ Use this as a planning checklist, not as a blanket instruction to open every por
 
 | Port | Protocol | Purpose | Typical direction |
 |---|---|---|---|
-| 11143 | TCP | UniFi OS Server local web interface | Administrator network → controller |
+| 11443 | TCP | UniFi OS Server local web interface | Administrator network → controller |
 | 8080 | TCP | Device inform / Network application communication | UniFi devices → controller |
 | 3478 | UDP | STUN | UniFi devices ↔ controller |
 | 10001 | UDP | Layer-2 device discovery | Local device network ↔ controller |
 
-The UniFi OS Server web console uses TCP **11143**. TCP 8080 is used for device inform. Do not substitute legacy Network Server UI ports without checking the product/version.
+The UniFi OS Server web console uses TCP **11443**. TCP 8080 is used for device inform. Do not substitute legacy Network Server UI ports without checking the product/version.
 
 ## Optional feature ports
 
@@ -28,12 +28,12 @@ The Windows helper creates optional host rules for these feature ports on Domain
 
 | Source | Destination | Service | Policy |
 |---|---|---|---|
-| Approved admin subnet | Controller host | TCP 11143 | Allow |
+| Approved admin subnet | Controller host | TCP 11443 | Allow |
 | UniFi device management subnet(s) | Controller host | TCP 8080 | Allow |
 | UniFi device management subnet(s) | Controller host | UDP 3478 | Allow where required |
 | Local device VLAN(s) | Controller host / discovery scope | UDP 10001 | Allow where required for local discovery |
 | Other client networks | Controller host | Any | Deny unless explicitly required |
-| Internet / untrusted networks | Controller host | TCP 11143 | Deny direct inbound exposure |
+| Internet / untrusted networks | Controller host | TCP 11443 | Deny direct inbound exposure |
 
 These are policy intents, not a complete vendor port matrix. Depending on enabled functions, adoption mode, device types and software version, additional ports or return paths may be required. Review the official documentation before production deployment.
 
