@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 $ServerVersion = '6.0.24'
-$WebPort = 11143
+$WebPort = 11443
 $InformPort = 8080
 $BaseUrl = 'https://fw-download.ubnt.com/data/unifi-os-server'
 
