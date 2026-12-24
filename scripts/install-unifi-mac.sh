@@ -6,7 +6,7 @@
 set -euo pipefail
 
 SERVER_VERSION="6.0.24"
-WEB_PORT="11143"
+WEB_PORT="11443"
 INFORM_PORT="8080"
 BASE_URL="https://fw-download.ubnt.com/data/unifi-os-server"
 
