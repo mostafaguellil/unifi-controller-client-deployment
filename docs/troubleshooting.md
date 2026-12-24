@@ -4,21 +4,21 @@
 
 1. Confirm the controller host is powered on and connected to the network.
 2. Confirm UniFi OS Server is installed and running.
-3. Use the correct URL: https://<SERVER-IP>:11143.
-4. Check whether the host is listening on TCP 11143.
+3. Use the correct URL: https://<SERVER-IP>:11443.
+4. Check whether the host is listening on TCP 11443.
 
 Windows:
 
 ~~~powershell
-Get-NetTCPConnection -LocalPort 11143 -State Listen -ErrorAction SilentlyContinue
-Test-NetConnection <SERVER-IP> -Port 11143
+Get-NetTCPConnection -LocalPort 11443 -State Listen -ErrorAction SilentlyContinue
+Test-NetConnection <SERVER-IP> -Port 11443
 ~~~
 
 macOS:
 
 ~~~bash
-nc -vz 127.0.0.1 11143
-nc -vz <SERVER-IP> 11143
+nc -vz 127.0.0.1 11443
+nc -vz <SERVER-IP> 11443
 ~~~
 
 If the port is not listening, open the UniFi OS Server application and inspect its status/logs. A successful installer launch does not necessarily mean the application is ready.
@@ -92,14 +92,14 @@ Windows:
 
 ~~~powershell
 Get-NetTCPConnection -State Listen |
-  Where-Object { $_.LocalPort -in 11143,8080,3478,10001 }
+  Where-Object { $_.LocalPort -in 11443,8080,3478,10001 }
 Get-NetFirewallRule -DisplayName 'UniFi OS Server - *'
 ~~~
 
 macOS:
 
 ~~~bash
-nc -zv 127.0.0.1 11143
+nc -zv 127.0.0.1 11443
 nc -zv 127.0.0.1 8080
 ~~~
 
