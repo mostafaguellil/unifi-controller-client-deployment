@@ -51,7 +51,7 @@ Design principles:
 1. Confirm OS version and CPU architecture.
 2. Confirm at least 20 GB free disk space for the helper's pre-flight check.
 3. Confirm stable wired network connectivity.
-4. Check for an existing UniFi Network Server or other process using TCP 8080 / 11143.
+4. Check for an existing UniFi Network Server or other process using TCP 8080 / 11443.
 5. If migrating an existing controller, export a backup and document the current version and site ownership.
 6. Confirm endpoint protection and host firewall policies will not block the installer or application.
 
@@ -82,7 +82,7 @@ The script selects the Intel or Apple Silicon DMG and verifies the disk image be
 
 ## 5. Initial configuration
 
-1. Open the local console at https://<SERVER-IP>:11143.
+1. Open the local console at https://<SERVER-IP>:11443.
 2. Verify the IP address belongs to the intended client host.
 3. Complete the setup wizard.
 4. Use the client's approved UI account and MFA policy.
@@ -137,7 +137,7 @@ Record these items in the client's approved documentation system:
 | OS / architecture | Exact OS version and CPU architecture |
 | UniFi OS Server | Installed version |
 | Management address | Reserved IP and internal DNS name |
-| Management URL | https://<SERVER-IP>:11143 |
+| Management URL | https://<SERVER-IP>:11443 |
 | Inform URL | http://<SERVER-IP>:8080/inform |
 | Managed devices | Inventory and device names |
 | Network paths | Management VLAN and permitted source networks |
