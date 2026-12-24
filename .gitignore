@@ -1,0 +1,20 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Downloaded installers and temporary artifacts
+*.dmg
+*.exe
+*.msi
+*.log
+*.tmp
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.pem
