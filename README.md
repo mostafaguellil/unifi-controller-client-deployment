@@ -7,7 +7,7 @@
 
 A repeatable toolkit for deploying a self-hosted UniFi OS Server in small-business and client network environments.
 
-> **Port correction:** UniFi OS Server uses TCP **11143** for its local web interface and TCP **8080** for device inform. Do not confuse this with the legacy UniFi Network Server web port.
+> **Web console:** This deployment uses TCP **11443** for the UniFi OS Server web interface and TCP **8080** for device inform. Confirm the listening port on the installed release before applying firewall rules.
 
 ## Included
 
@@ -68,9 +68,20 @@ bash ./scripts/install-unifi-mac.sh
 
 The helper selects the Intel or Apple Silicon disk image, verifies its integrity, opens the installer and checks the local web port.
 
+## Deployment result
+
+The screenshot below records the lab deployment running on an Ubuntu ARM64 virtual machine. It shows UniFi OS Server 6.0.24 and Network application 10.6.109 online, with no access points adopted yet.
+
+![UniFi OS Server dashboard on Ubuntu ARM64](docs/images/unifi-os-server-dashboard.webp)
+
+**Lab host:** Ubuntu ARM64  
+**UniFi OS Server:** 6.0.24  
+**Network application:** 10.6.109  
+**Dashboard address shown:** 172.16.179.148:11443 (private lab address)
+
 ## After installation
 
-1. Open https://<SERVER-IP>:11143 from an approved client network.
+1. Open https://<SERVER-IP>:11443 from an approved client network.
 2. Confirm the destination IP belongs to the intended server before accepting the initial certificate warning.
 3. Complete the setup wizard and configure the client's approved UI account/MFA.
 4. Reserve the server address in DHCP or configure a documented static address.
